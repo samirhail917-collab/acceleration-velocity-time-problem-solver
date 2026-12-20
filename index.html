@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceleration Problem Solver</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}label{display:block;margin:.8rem 0}input{width:100%;padding:.6rem;font-size:1rem}button{padding:.7rem 1.2rem;font-size:1rem;cursor:pointer}#out{background:#eef6ff;padding:1rem;border-radius:8px;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Acceleration Problem Solver</h1>
+<p>Acceleration is change in velocity divided by time taken: <strong>a = (v − u) ÷ t</strong>.</p>
+<label>Initial velocity, u (m/s)<input id="u" type="number" step="any" value="5"></label>
+<label>Final velocity, v (m/s)<input id="v" type="number" step="any" value="20"></label>
+<label>Time, t (s)<input id="t" type="number" step="any" value="5"></label>
+<button onclick="solve()">Solve</button>
+<h2>Worked steps</h2>
+<p id="out">Enter values and choose Solve.</p>
+<h2>Practice questions</h2>
+<ol><li>A cyclist speeds up from 3 m/s to 11 m/s in 4 s. Find the acceleration.</li><li>A car slows from 25 m/s to 10 m/s in 5 s. Find the acceleration.</li><li>A runner starts from rest and reaches 8 m/s in 2 s. Find the acceleration.</li></ol>
+<details><summary>Answers</summary><p>2 m/s²; −3 m/s² (deceleration 3 m/s²); 4 m/s².</p></details>
+<script>
+function solve(){
+ const u=parseFloat(document.getElementById('u').value),v=parseFloat(document.getElementById('v').value),t=parseFloat(document.getElementById('t').value),out=document.getElementById('out');
+ if(!isFinite(u)||!isFinite(v)||!isFinite(t)||t<=0){out.textContent='Please enter both velocities and a positive time.';return;}
+ const a=(v-u)/t;
+ out.textContent='a = (v − u) ÷ t\na = ('+v+' − '+u+') ÷ '+t+'\na = '+(v-u)+' ÷ '+t+'\na = '+a+' m/s².';
+}
+solve();
+</script>
+</body>
+</html>
